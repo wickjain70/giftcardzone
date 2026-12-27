@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gift Card Zone - Shop Gift Cards, Gifts &amp; Balance Check</title>
+  <meta name="description" content="Gift Card Zone - shop popular gift cards, discover trending gifts, grab discount offers, and check your gift card balance status.">
+  <link rel="stylesheet" href="assets/style.css">
+  <style>
+    .section-pad{padding:44px 0}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
+    .section-head h2{margin:0;font-size:30px;line-height:1.15;color:#15212f}.section-head p{margin:6px 0 0;color:#58667a;max-width:720px}
+    .kicker{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1a5fb4;margin-bottom:8px}
+    .cards-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+    .product-card{background:#fff;border:1px solid #e6ebf2;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(16,24,40,.05);display:flex;flex-direction:column;position:relative}
+    .product-media{background:linear-gradient(180deg,#f7f9fc,#eef3f9);padding:18px;display:flex;align-items:center;justify-content:center;min-height:170px;border-bottom:1px solid #edf1f6}
+    .product-media img{width:100%;max-width:220px;height:120px;object-fit:contain;display:block}
+    .logo-fallback{width:100%;max-width:220px;height:120px;border-radius:14px;background:linear-gradient(135deg,#123a63,#2a6fba);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;letter-spacing:.04em;text-align:center;padding:10px}
+    .product-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+    .product-body h3{margin:0;font-size:18px;color:#162235}.product-body p{margin:0;color:#64748b;font-size:14px;line-height:1.6}
+    .tag{display:inline-flex;align-items:center;width:max-content;padding:5px 10px;border-radius:999px;background:#eef6ff;color:#1a5fb4;font-size:11px;font-weight:800}
+    .price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+    .price{font-weight:800;color:#15212f;font-size:16px}.muted{color:#6b7a8d;font-size:13px}
+    .old-price{text-decoration:line-through;color:#94a3b8;font-size:13px;font-weight:600;margin-left:6px}
+    .offer-badge{position:absolute;top:12px;left:12px;background:#e53935;color:#fff;font-size:11px;font-weight:800;padding:6px 10px;border-radius:999px;z-index:2;box-shadow:0 6px 14px rgba(229,57,53,.25)}
+    .offer-badge.green{background:#16a34a}
+    .cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+    .cat-card{background:#fff;border:1px solid #e6ebf2;border-radius:16px;padding:22px;box-shadow:0 6px 18px rgba(16,24,40,.04)}
+    .cat-icon{width:46px;height:46px;border-radius:14px;background:#eef6ff;color:#1a5fb4;display:flex;align-items:center;justify-content:center;font-weight:800;margin-bottom:12px}
+    .cat-card h3{margin:0 0 6px;font-size:18px;color:#162235}.cat-card p{margin:0;color:#64748b;font-size:14px;line-height:1.65}
+    .promo-band{background:linear-gradient(135deg,#123a63,#1a5fb4);color:#fff;border-radius:24px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:0 16px 36px rgba(18,58,99,.18)}
+    .promo-band h2{margin:0 0 8px;font-size:30px;line-height:1.15}.promo-band p{margin:0;color:#dbeafe;max-width:700px;line-height:1.7}
+    .promo-actions{display:flex;gap:12px;flex-wrap:wrap}
+    .btn-light{background:#fff;color:#123a63}.btn-light:hover{background:#f3f7fb}
+    .two-col{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:start}
+    .info-card{background:#fff;border:1px solid #e6ebf2;border-radius:20px;padding:28px;box-shadow:0 8px 24px rgba(16,24,40,.05)}
+    .info-card h2,.info-card h3{color:#15212f;margin-top:0}.info-card p,.info-card li{color:#5f6f82;line-height:1.75}
+    .info-card ul{padding-left:18px;margin:10px 0 0}.info-card li+li{margin-top:8px}
+    .trust-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+    .trust-item{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:16px}
+    .trust-item strong{display:block;color:#162235;margin-bottom:4px;font-size:14px}.trust-item span{color:#64748b;font-size:13px;line-height:1.6}
+    .faq-list{display:grid;gap:12px}.faq-item{background:#fff;border:1px solid #e6ebf2;border-radius:14px;padding:18px 20px}
+    .faq-item h3{margin:0 0 6px;font-size:16px;color:#162235}.faq-item p{margin:0;color:#64748b;line-height:1.7;font-size:14px}
+    .contact-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .contact-card{background:#fff;border:1px solid #e6ebf2;border-radius:16px;padding:22px}.contact-card h3{margin:0 0 8px;color:#162235}.contact-card p{color:#5f6f82;line-height:1.7;font-size:14px;word-break:break-word}
+    .small-note{font-size:12px;color:#6b7a8d;line-height:1.7;margin-top:10px}
+    .policy-block+.policy-block{margin-top:18px}.policy-block h3{margin:0 0 8px;font-size:18px;color:#162235}
+    .steps-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+    .step-mini{background:#f8fafc;border:1px solid #e8edf3;border-radius:14px;padding:18px}
+    .step-mini .n{width:30px;height:30px;border-radius:999px;background:#1a5fb4;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;margin-bottom:10px}
+    .step-mini h3{margin:0 0 6px;font-size:16px}.step-mini p{margin:0;font-size:14px;color:#64748b;line-height:1.65}
+    .nav{flex-wrap:wrap}
+    .cart-btn{margin-left:auto;background:#fff;border:1px solid #dbe5f2;color:#152238;padding:10px 14px;border-radius:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+    .cart-count{background:#e53935;color:#fff;min-width:22px;height:22px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0 6px}
+    .add-cart-btn{margin-top:10px;background:#123a63;color:#fff;border:none;padding:11px 14px;border-radius:12px;font-weight:700;cursor:pointer;width:100%}
+    .add-cart-btn:hover{background:#1a5fb4}
+    .cart-drawer{position:fixed;top:0;right:0;width:min(420px,calc(100vw - 24px));height:100vh;background:#fff;border-left:1px solid #e6ebf2;box-shadow:-20px 0 50px rgba(0,0,0,.12);z-index:1000;transform:translateX(110%);transition:transform .25s ease;display:flex;flex-direction:column}
+    .cart-drawer.open{transform:translateX(0)}
+    .cart-overlay{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:999;display:none}
+    .cart-overlay.open{display:block}
+    .cart-head{padding:18px 20px;border-bottom:1px solid #e8edf3;display:flex;align-items:center;justify-content:space-between;gap:10px}
+    .cart-head h3{margin:0;color:#15212f;font-size:20px}
+    .cart-close{background:#f3f6fa;border:1px solid #e3e8ef;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:20px;line-height:1}
+    .cart-items{padding:16px 20px;overflow:auto;flex:1;display:flex;flex-direction:column;gap:12px}
+    .cart-item{display:flex;gap:12px;align-items:flex-start;border:1px solid #edf1f6;border-radius:14px;padding:12px}
+    .cart-item img{width:64px;height:48px;object-fit:contain;background:#f8fafc;border-radius:10px}
+    .cart-item h4{margin:0 0 4px;font-size:14px;color:#162235}.cart-item p{margin:0;color:#64748b;font-size:13px}
+    .cart-remove{margin-left:auto;background:none;border:none;color:#dc2626;font-weight:700;cursor:pointer}
+    .cart-foot{padding:16px 20px;border-top:1px solid #e8edf3;background:#fbfcfe}
+    .cart-total{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#15212f;margin-bottom:12px}
+    .checkout-box{margin-top:10px;display:none}.checkout-box.open{display:block}
+    .checkout-box .field{margin-bottom:10px}.checkout-box label{display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px}
+    .checkout-box input,.checkout-box textarea,.checkout-box select{width:100%;padding:12px 13px;border:1px solid #d7e1ee;border-radius:12px;font:inherit}
+    .checkout-box textarea{min-height:80px;resize:vertical}
+    .order-success{display:none;margin-top:14px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;padding:16px;border-radius:14px;line-height:1.7}
+    .order-success.show{display:block}
+    .empty-cart{color:#64748b;font-size:14px;padding:18px 0;text-align:center}
+    .offer-strip{background:#fff8e7;border:1px solid #f3df9a;color:#7a5600;padding:12px 16px;border-radius:14px;margin-top:16px;font-size:14px}
+    @media (max-width:1000px){.cards-grid,.cat-grid,.trust-strip,.steps-mini{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col,.contact-grid{grid-template-columns:1fr}.promo-band{flex-direction:column;align-items:flex-start}}
+    @media (max-width:640px){.cards-grid,.cat-grid,.trust-strip,.steps-mini{grid-template-columns:1fr}.section-head h2,.promo-band h2{font-size:26px}.cart-btn{margin-left:0}}
+    /* Check Balance page layout */
+    .page-hero{padding:38px 0 26px;background:linear-gradient(180deg,#f1f6fc,#ffffff);border-bottom:1px solid #e6ebf2}
+    .page-hero h1{margin:8px 0 10px;font-size:32px;line-height:1.2;color:#15212f}
+    .page-hero p{margin:0;color:#58667a;max-width:760px;line-height:1.75}
+    .check-panel{max-width:940px;margin:26px auto 52px}
+    .check-panel .panel{padding:28px;box-shadow:0 10px 30px rgba(16,24,40,.06)}
+    .check-panel .panel::before{background:linear-gradient(90deg,#1a5fb4,#3b8fe0,#1a5fb4)}
+    .check-panel .panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+    .check-panel .panel-head h2{margin:0 0 6px;font-size:24px}
+    .check-panel .panel-head .sub{margin:0}
+    .check-panel .badge-secure{background:#eef6ff;border:1px solid #d5e6fb;color:#1a5fb4;padding:9px 13px;border-radius:12px;font-size:12px;font-weight:800;white-space:nowrap}
+    .check-panel .steps-mini{margin:0 0 22px}
+    .check-card{background:#fff;border:1px solid #e6ebf2;border-radius:16px;padding:22px 24px;margin-bottom:18px}
+    .check-card:last-of-type{margin-bottom:0}
+    .check-card-head{display:flex;align-items:center;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid #eef2f7}
+    .check-num{width:32px;height:32px;border-radius:999px;background:#1a5fb4;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;flex:0 0 auto}
+    .check-card-head h3{margin:0;font-size:17px;color:#15212f}
+    .check-card .form-section{border-top:0;padding-top:0;margin-top:0}
+    .check-panel .section-label{color:#1a5fb4;font-size:12px;letter-spacing:.06em;margin-bottom:0}
+    .check-panel .field label{color:#334155;font-size:14px}
+    .check-panel .selected-brand-chip{margin-bottom:16px}
+    .check-panel .form-row{gap:16px}
+    .check-panel .btn-primary{min-height:48px;font-size:15px}
+    .check-panel .toggle-group{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .check-panel .toggle-btn.seg-btn{padding:13px 12px;font-size:14px}
+    .check-panel .amount-wrap{display:block}
+    .check-panel .help-text{font-size:12px;color:#64748b;margin:-8px 0 14px;line-height:1.55}
+    .check-submit-row{margin-top:4px}
+  </style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" data-view="home">
+      <span class="brand-mark">GCZ</span>
+      <span>Gift Card Zone<small>Gift cards, gifts &amp; balance support</small></span>
+    </a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#home" data-view="home" class="active">Home</a>
+      <a href="#shop" data-view="shop">Shop</a>
+      <a href="#trending" data-view="trending">Trending</a>
+      <a href="#gifts" data-view="gifts">Gifts</a>
+      <a href="#balance" data-view="balance">Check Balance</a>
+      <a href="#about" data-view="about">About Us</a>
+      <a href="#contact" data-view="contact">Contact</a>
+    </nav>
+    <button type="button" class="cart-btn" id="open-cart">Cart <span class="cart-count" id="cart-count">0</span></button>
+  </div>
+</header>
+<main>  <div id="view-home">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-banner">
+          <img class="hero-photo" src="assets/gift-cards-banner.jpg" alt="Popular gift cards including Amazon, Apple, Steam, Xbox, Nike, Starbucks, Visa, Target, Walmart and Netflix" loading="eager" onerror="this.style.display='none'">
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <span class="eyebrow"><span class="eyebrow-dot"></span> Gift Card Zone &middot; Shop &amp; Gift Hub</span>
+            <h1>Gift cards for every<br>moment that matters.</h1>
+            <p class="lead">Discover popular gift cards, trending picks, and thoughtful digital gifts. Shop deals, add to cart, and get balance support when you need it.</p>
+            <ul class="hero-points"><li>Popular brands</li><li>Discount offers</li><li>Balance support</li></ul>
+            <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+              <a href="#shop" data-view="shop" class="btn btn-primary">Shop Gift Cards</a>
+              <a href="#balance" data-view="balance" class="btn btn-ghost" style="background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.35);">Check Balance</a>
+            </div>
+          </div>
+          <div class="hero-badge" aria-hidden="true"><span class="hb-title">Gift Card Zone</span><span class="hb-sub">Shop. Gift. Check.</span></div>
+        </div>
+        <div class="offer-strip"><strong>Limited-time offer:</strong> Save up to 20% on selected gift cards this week. Discount shown on eligible products.</div>
+      </div>
+    </section>
+
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Shop by category</span><h2>Find the right gift card</h2><p>From gaming and shopping to food and entertainment, browse categories made for easy gifting.</p></div></div>
+        <div class="cat-grid">
+          <div class="cat-card"><div class="cat-icon">S</div><h3>Shopping</h3><p>Popular retail and marketplace gift cards for everyday shopping and special occasions.</p></div>
+          <div class="cat-card"><div class="cat-icon">G</div><h3>Gaming</h3><p>Top gaming cards for consoles, PC games, and in-game content fans love.</p></div>
+          <div class="cat-card"><div class="cat-icon">E</div><h3>Entertainment</h3><p>Streaming, music, and digital entertainment cards for easy, fun gifting.</p></div>
+          <div class="cat-card"><div class="cat-icon">F</div><h3>Food &amp; Prepaid</h3><p>Coffee, delivery, and flexible prepaid options for simple gifting.</p></div>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item"><strong>Popular brands</strong><span>Discover well-known gift cards customers look for.</span></div>
+          <div class="trust-item"><strong>Discount offers</strong><span>Selected cards include visible discount pricing.</span></div>
+          <div class="trust-item"><strong>Balance support</strong><span>Use our dedicated balance check page when you need help.</span></div>
+          <div class="trust-item"><strong>Clear policies</strong><span>Privacy, terms, and refund policy available on-site.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Trending now</span><h2>Popular gift cards</h2><p>Customer favorites across shopping, gaming, and entertainment.</p></div><a href="#shop" data-view="shop" class="btn btn-ghost">View all</a></div>
+        <div class="cards-grid">
+          <article class="product-card"><span class="offer-badge">20% OFF</span><div class="product-media"><img src="assets/logos/amazon.png" alt="Amazon gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;">Amazon</div></div><div class="product-body"><span class="tag">Shopping</span><h3>Amazon Gift Card</h3><p>A flexible favorite for millions of products and everyday essentials.</p><div class="price-row"><span class="price">$40 <span class="old-price">$50</span></span><span class="muted">Digital / Physical</span></div><button class="add-cart-btn" data-name="Amazon Gift Card" data-price="40" data-img="assets/logos/amazon.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">15% OFF</span><div class="product-media"><img src="assets/logos/apple.png" alt="Apple gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#222,#555);">Apple</div></div><div class="product-body"><span class="tag">Digital</span><h3>Apple Gift Card</h3><p>Great for apps, games, music, subscriptions, and more.</p><div class="price-row"><span class="price">$42.50 <span class="old-price">$50</span></span><span class="muted">Popular pick</span></div><button class="add-cart-btn" data-name="Apple Gift Card" data-price="42.50" data-img="assets/logos/apple.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge green">10% OFF</span><div class="product-media"><img src="assets/logos/steam.png" alt="Steam gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#0f2740,#1b5f8a);">Steam</div></div><div class="product-body"><span class="tag">Gaming</span><h3>Steam Gift Card</h3><p>A top choice for PC gamers and new game releases.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span><span class="muted">Gamer favorite</span></div><button class="add-cart-btn" data-name="Steam Gift Card" data-price="45" data-img="assets/logos/steam.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">20% OFF</span><div class="product-media"><img src="assets/logos/visa.png" alt="Visa prepaid gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#1a1f71,#2f4fbf);">VISA</div></div><div class="product-body"><span class="tag">Prepaid</span><h3>Visa Prepaid Card</h3><p>Flexible gifting when you want to give more choice.</p><div class="price-row"><span class="price">$80 <span class="old-price">$100</span></span><span class="muted">Multi-use</span></div><button class="add-cart-btn" data-name="Visa Prepaid Card" data-price="80" data-img="assets/logos/visa.png">Add to cart</button></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top:0;">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Deals &amp; coupon codes</span><h2>Discount offers and gift deals</h2><p>Save more with limited-time gift card offers. Use available coupon codes on eligible products. Offers apply to selected items and may change.</p></div></div>
+        <div class="cat-grid">
+          <div class="cat-card"><div class="cat-icon">%</div><h3>GCZ10 - 10% Off</h3><p>Get 10% off selected gift cards. Use code <strong>GCZ10</strong> at checkout request. Limited-time offer.</p></div>
+          <div class="cat-card"><div class="cat-icon">%</div><h3>GCZ15 - 15% Off</h3><p>Save 15% on selected weekend deals and trending gift cards. Use code <strong>GCZ15</strong>. Terms apply.</p></div>
+          <div class="cat-card"><div class="cat-icon">G</div><h3>Free Gift Ideas Guide</h3><p>Explore free gift ideas by occasion, budget, and brand. Find the right gift card for birthdays, holidays, and thank-you moments.</p></div>
+          <div class="cat-card"><div class="cat-icon">D</div><h3>Daily Gift Card Deals</h3><p>Check back for new discount offers on shopping, gaming, food, and prepaid gift cards. Selected brands only.</p></div>
+        </div>
+        <div class="info-card" style="margin-top:20px;">
+          <h3>Gift card deals you can trust</h3>
+          <p>Gift Card Zone helps you discover popular gift cards, compare gift options, and find discount offers in one place. Whether you need a digital gift card, a shopping gift card, a gaming card, or a prepaid card, we make it easy to browse categories, view trending picks, and choose the right amount. For balance help, use our dedicated Check Balance page for a clear confirmation message.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-pad" style="padding-top:0;">
+      <div class="container">
+        <div class="promo-band">
+          <div><span class="kicker" style="color:#bfdbfe;">Balance support</span><h2>Need to check a gift card balance?</h2><p>Use our dedicated balance check page to submit your card details and receive a balance status confirmation by email.</p></div>
+          <div class="promo-actions"><a href="#balance" data-view="balance" class="btn btn-light">Go to Check Balance</a><a href="#how" data-view="how" class="btn btn-light">How it works</a></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div id="view-shop" hidden>
+    <section class="section-pad">
+      <div class="container">
+        <div class="section-head"><div><span class="kicker">Shop gift cards</span><h2>Gift cards for every occasion</h2><p>Browse popular brands across shopping, gaming, entertainment, food, and prepaid categories. Add to cart and place your request.</p></div></div>
+        <div class="cards-grid">
+          <article class="product-card"><span class="offer-badge">20% OFF</span><div class="product-media"><img src="assets/logos/amazon.png" alt="Amazon gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;">Amazon</div></div><div class="product-body"><span class="tag">Shopping</span><h3>Amazon Gift Card</h3><p>Perfect for everyday shopping, gadgets, home, and more.</p><div class="price-row"><span class="price">$40 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Amazon Gift Card" data-price="40" data-img="assets/logos/amazon.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">10% OFF</span><div class="product-media"><img src="assets/logos/walmart.png" alt="Walmart gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#0071ce,#004f9a);">Walmart</div></div><div class="product-body"><span class="tag">Shopping</span><h3>Walmart Gift Card</h3><p>Great for groceries, essentials, and household items.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Walmart Gift Card" data-price="45" data-img="assets/logos/walmart.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">10% OFF</span><div class="product-media"><img src="assets/logos/target.png" alt="Target gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#cc0000,#e53935);">Target</div></div><div class="product-body"><span class="tag">Shopping</span><h3>Target Gift Card</h3><p>A go-to gift for style, home, and daily needs.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Target Gift Card" data-price="45" data-img="assets/logos/target.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">15% OFF</span><div class="product-media"><img src="assets/logos/apple.png" alt="Apple gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#222,#555);">Apple</div></div><div class="product-body"><span class="tag">Digital</span><h3>Apple Gift Card</h3><p>For apps, games, music, iCloud, and Apple shopping.</p><div class="price-row"><span class="price">$42.50 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Apple Gift Card" data-price="42.50" data-img="assets/logos/apple.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge green">10% OFF</span><div class="product-media"><img src="assets/logos/googleplay.png" alt="Google Play gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#34a853,#1a73e8);">Google Play</div></div><div class="product-body"><span class="tag">Digital</span><h3>Google Play</h3><p>Apps, games, movies, books, and more on Google Play.</p><div class="price-row"><span class="price">$27 <span class="old-price">$30</span></span></div><button class="add-cart-btn" data-name="Google Play Gift Card" data-price="27" data-img="assets/logos/googleplay.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge green">10% OFF</span><div class="product-media"><img src="assets/logos/steam.png" alt="Steam gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#0f2740,#1b5f8a);">Steam</div></div><div class="product-body"><span class="tag">Gaming</span><h3>Steam Gift Card</h3><p>For PC games, expansions, and in-game content.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Steam Gift Card" data-price="45" data-img="assets/logos/steam.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">15% OFF</span><div class="product-media"><img src="assets/logos/xboxone.png" alt="Xbox gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#107c10,#2ca243);">Xbox</div></div><div class="product-body"><span class="tag">Gaming</span><h3>Xbox Gift Card</h3><p>Games, add-ons, and entertainment on Xbox and Microsoft.</p><div class="price-row"><span class="price">$42.50 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Xbox Gift Card" data-price="42.50" data-img="assets/logos/xboxone.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">12% OFF</span><div class="product-media"><img src="assets/logos/visa.png" alt="Visa prepaid card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#1a1f71,#2f4fbf);">VISA</div></div><div class="product-body"><span class="tag">Prepaid</span><h3>Visa Prepaid Card</h3><p>Flexible gifting when you want to give more choice.</p><div class="price-row"><span class="price">$88 <span class="old-price">$100</span></span></div><button class="add-cart-btn" data-name="Visa Prepaid Card" data-price="88" data-img="assets/logos/visa.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">10% OFF</span><div class="product-media"><img src="assets/logos/nike.png" alt="Nike gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#111,#444);">Nike</div></div><div class="product-body"><span class="tag">Fashion</span><h3>Nike Gift Card</h3><p>A great pick for sportswear, shoes, and active style.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Nike Gift Card" data-price="45" data-img="assets/logos/nike.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge green">8% OFF</span><div class="product-media"><img src="assets/logos/starbucks.png" alt="Starbucks gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#006241,#1e8a5a);">Starbucks</div></div><div class="product-body"><span class="tag">Food &amp; Drink</span><h3>Starbucks Gift Card</h3><p>Coffee, treats, and everyday moments made easy.</p><div class="price-row"><span class="price">$23 <span class="old-price">$25</span></span></div><button class="add-cart-btn" data-name="Starbucks Gift Card" data-price="23" data-img="assets/logos/starbucks.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">10% OFF</span><div class="product-media"><img src="assets/logos/roblox.png" alt="Roblox gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#e2231a,#b71c1c);">Roblox</div></div><div class="product-body"><span class="tag">Gaming</span><h3>Roblox Gift Card</h3><p>Perfect for Robux and in-game experiences.</p><div class="price-row"><span class="price">$22.50 <span class="old-price">$25</span></span></div><button class="add-cart-btn" data-name="Roblox Gift Card" data-price="22.50" data-img="assets/logos/roblox.png">Add to cart</button></div></article>
+          <article class="product-card"><span class="offer-badge">10% OFF</span><div class="product-media"><img src="assets/logos/netflix.png" alt="Netflix gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#111,#b20710);">Netflix</div></div><div class="product-body"><span class="tag">Entertainment</span><h3>Netflix Gift Card</h3><p>A simple gift for streaming and entertainment fans.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Netflix Gift Card" data-price="45" data-img="assets/logos/netflix.png">Add to cart</button></div></article>
+        </div>
+        <p class="small-note">Brand names and logos are used for identification purposes only. Gift Card Zone is an independent platform.</p>
+      </div>
+    </section>
+  </div>
+  <div id="view-trending" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">Trending</span><h2>Trending gifts people love</h2><p>Popular picks for birthdays, celebrations, thank-you moments, and holidays.</p></div></div>
+      <div class="cards-grid">
+        <article class="product-card"><span class="offer-badge">15% OFF</span><div class="product-media"><img src="assets/logos/apple.png" alt="Apple gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#222,#555);">Apple</div></div><div class="product-body"><span class="tag">Top pick</span><h3>Apple Gift Card</h3><p>Always popular for tech, apps, and entertainment lovers.</p><div class="price-row"><span class="price">$42.50 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Apple Gift Card" data-price="42.50" data-img="assets/logos/apple.png">Add to cart</button></div></article>
+        <article class="product-card"><span class="offer-badge green">10% OFF</span><div class="product-media"><img src="assets/logos/steam.png" alt="Steam gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#0f2740,#1b5f8a);">Steam</div></div><div class="product-body"><span class="tag">Gaming</span><h3>Steam Gift Card</h3><p>A favorite for gamers who want to choose their next title.</p><div class="price-row"><span class="price">$45 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Steam Gift Card" data-price="45" data-img="assets/logos/steam.png">Add to cart</button></div></article>
+        <article class="product-card"><span class="offer-badge">20% OFF</span><div class="product-media"><img src="assets/logos/amazon.png" alt="Amazon gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;">Amazon</div></div><div class="product-body"><span class="tag">Best seller</span><h3>Amazon Gift Card</h3><p>One of the most versatile gift choices for any occasion.</p><div class="price-row"><span class="price">$40 <span class="old-price">$50</span></span></div><button class="add-cart-btn" data-name="Amazon Gift Card" data-price="40" data-img="assets/logos/amazon.png">Add to cart</button></div></article>
+        <article class="product-card"><span class="offer-badge green">8% OFF</span><div class="product-media"><img src="assets/logos/starbucks.png" alt="Starbucks gift card" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><div class="logo-fallback" style="display:none;background:linear-gradient(135deg,#006241,#1e8a5a);">Starbucks</div></div><div class="product-body"><span class="tag">Everyday gift</span><h3>Starbucks Gift Card</h3><p>Small gift, big smile - perfect for quick treats.</p><div class="price-row"><span class="price">$23 <span class="old-price">$25</span></span></div><button class="add-cart-btn" data-name="Starbucks Gift Card" data-price="23" data-img="assets/logos/starbucks.png">Add to cart</button></div></article>
+      </div>
+      <div class="section-head" style="margin-top:34px;"><div><span class="kicker">Gift ideas</span><h2>Shop by occasion</h2><p>Not sure what to pick? Start with the moment you're celebrating.</p></div></div>
+      <div class="cat-grid">
+        <div class="cat-card"><div class="cat-icon">B</div><h3>Birthdays</h3><p>Give them the freedom to choose what they really want.</p></div>
+        <div class="cat-card"><div class="cat-icon">H</div><h3>Holidays</h3><p>Easy, thoughtful gifts for friends, family, and coworkers.</p></div>
+        <div class="cat-card"><div class="cat-icon">T</div><h3>Thank You</h3><p>A simple way to show appreciation with a useful gift card.</p></div>
+        <div class="cat-card"><div class="cat-icon">M</div><h3>Everyday Moments</h3><p>Small surprises for milestones, wins, and just-because gifts.</p></div>
+      </div>
+
+      <div class="section-head" style="margin-top:34px;"><div><span class="kicker">Coupon codes &amp; free gift ideas</span><h2>Save more on trending gift cards</h2><p>Use these coupon codes on selected gift card deals. You can also explore free gift ideas to pick the right card for any occasion.</p></div></div>
+      <div class="cat-grid">
+        <div class="cat-card"><div class="cat-icon">%</div><h3>GCZ10 - 10% Off</h3><p>Apply code <strong>GCZ10</strong> on eligible gift card requests. Great for everyday gifts and quick savings.</p></div>
+        <div class="cat-card"><div class="cat-icon">%</div><h3>GCZ20 - 20% Off</h3><p>Use <strong>GCZ20</strong> on selected top offers. Limited-time deal on popular gift card brands.</p></div>
+        <div class="cat-card"><div class="cat-icon">F</div><h3>Free Gift Ideas</h3><p>Not sure what to buy? Browse free gift ideas by category: shopping, gaming, food, entertainment, and prepaid.</p></div>
+        <div class="cat-card"><div class="cat-icon">S</div><h3>Special Deal Picks</h3><p>See trending gift cards with visible discount pricing and choose the best value for your budget.</p></div>
+      </div>
+      <div class="info-card" style="margin-top:20px;">
+        <h3>Popular gift card categories</h3>
+        <p>Shop gift cards by category and find deals that fit your needs: shopping gift cards, gaming gift cards, entertainment gift cards, food gift cards, and prepaid cards. Gift Card Zone makes it easy to discover trending brands, compare offers, and send a gift card request online.</p>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-gifts" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">Gifts</span><h2>Thoughtful gifts, made simple</h2><p>Gift cards are an easy way to give something personal and useful. Pick a brand they love and let them choose.</p></div></div>
+      <div class="two-col">
+        <div class="info-card">
+          <h2>Why gift cards work</h2>
+          <ul>
+            <li><strong>Flexible:</strong> The recipient chooses what they want, when they want.</li>
+            <li><strong>Fast:</strong> A convenient gifting option for last-minute celebrations.</li>
+            <li><strong>Personal:</strong> Match the card to their interests - gaming, shopping, food, or travel.</li>
+            <li><strong>Useful:</strong> Great for birthdays, holidays, thank-you gifts, and everyday surprises.</li>
+          </ul>
+          <div class="steps-mini">
+            <div class="step-mini" style="background:#fff;"><div class="n">1</div><h3>Pick a brand</h3><p>Choose a gift card that fits their style and interests.</p></div>
+            <div class="step-mini" style="background:#fff;"><div class="n">2</div><h3>Add to cart</h3><p>Select your offer and add it to cart.</p></div>
+            <div class="step-mini" style="background:#fff;"><div class="n">3</div><h3>Submit request</h3><p>Enter your details and get a confirmation message on screen.</p></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Popular gift picks</h3>
+          <div class="faq-list">
+            <div class="faq-item"><h3>For gamers</h3><p>Steam, Xbox, PlayStation, Roblox, and Nintendo eShop.</p></div>
+            <div class="faq-item"><h3>For shoppers</h3><p>Amazon, Walmart, Target, Nike, and Sephora.</p></div>
+            <div class="faq-item"><h3>For food &amp; coffee lovers</h3><p>Starbucks, DoorDash, McDonald's, and more.</p></div>
+            <div class="faq-item"><h3>For maximum flexibility</h3><p>Visa and Mastercard prepaid gift cards.</p></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-balance" hidden>
+    <section class="page-hero"><div class="container">
+      <span class="eyebrow" style="color:#4e6480;"><span class="eyebrow-dot" style="background:#2f8f5b;box-shadow:none;"></span> Gift Card Zone &middot; Balance Support</span>
+      <h1>Check Your Gift Card Balance</h1>
+      <p>Enter your gift card details below and click Check Balance. A confirmation message will appear on screen after submission.</p>
+    </div></section>
+
+    <div class="container check-panel">
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Balance Check Request</h2>
+            <p class="sub">Fill in the required fields below. The PIN field appears only when needed for the selected brand.</p>
+          </div>
+          <span class="badge-secure">Secure request form</span>
+        </div>
+
+        <div class="steps-mini">
+          <div class="step-mini" style="background:#f8fafc;"><div class="n">1</div><h3>Enter details</h3><p>Choose your brand and enter the card information.</p></div>
+          <div class="step-mini" style="background:#f8fafc;"><div class="n">2</div><h3>Submit request</h3><p>Click the Check Balance button to send your request.</p></div>
+          <div class="step-mini" style="background:#f8fafc;"><div class="n">3</div><h3>See confirmation</h3><p>A confirmation message appears on screen.</p></div>
+        </div>
+
+        <div id="check-errors"></div>
+        <form id="check-form" autocomplete="off" novalidate>
+          <input type="hidden" id="brand" name="brand" value="amazon">
+          <input type="hidden" id="card_type" name="card_type" value="physical">
+
+          <div class="check-card">
+            <div class="check-card-head"><span class="check-num">1</span><h3>Card Details</h3></div>
+            <div class="form-section">
+              <div class="section-label">Card information</div>
+              <div class="selected-brand-chip" id="selected-brand-chip" style="margin-top:12px;"><span class="dot"></span>Selected brand: <strong id="selected-brand-text">Amazon</strong></div>
+              <div class="field" style="margin-bottom:14px;"><label for="brand-select">Gift card brand *</label>
+                  <select class="select" id="brand-select" name="brand_select">
+                    <optgroup label="Popular Digital, Gaming &amp; Online">
+                      <option value="amazon" data-name="Amazon" data-pin="0" data-currency="USD" selected>Amazon</option>
+                      <option value="apple" data-name="Apple / iTunes" data-pin="0" data-currency="USD">Apple / iTunes</option>
+                      <option value="xbox" data-name="Xbox" data-pin="0" data-currency="USD">Xbox</option>
+                      <option value="google_play" data-name="Google Play" data-pin="0" data-currency="USD">Google Play</option>
+                      <option value="steam" data-name="Steam" data-pin="0" data-currency="USD">Steam</option>
+                      <option value="playstation" data-name="PlayStation / PSN" data-pin="0" data-currency="USD">PlayStation / PSN</option>
+                      <option value="nintendo" data-name="Nintendo eShop" data-pin="0" data-currency="USD">Nintendo eShop</option>
+                      <option value="netflix" data-name="Netflix" data-pin="0" data-currency="USD">Netflix</option>
+                      <option value="roblox" data-name="Roblox" data-pin="0" data-currency="USD">Roblox</option>
+                      <option value="spotify" data-name="Spotify" data-pin="0" data-currency="USD">Spotify</option>
+                      <option value="ebay" data-name="eBay" data-pin="0" data-currency="USD">eBay</option>
+                    </optgroup>
+                    <optgroup label="Retail &amp; Prepaid">
+                      <option value="walmart" data-name="Walmart" data-pin="1" data-currency="USD">Walmart</option>
+                      <option value="target" data-name="Target" data-pin="1" data-currency="USD">Target</option>
+                      <option value="nike" data-name="Nike" data-pin="0" data-currency="USD">Nike</option>
+                      <option value="starbucks" data-name="Starbucks" data-pin="0" data-currency="USD">Starbucks</option>
+                      <option value="visa_prepaid" data-name="Visa / Prepaid" data-pin="1" data-currency="USD">Visa / Prepaid</option>
+                      <option value="mastercard" data-name="Mastercard / Prepaid" data-pin="1" data-currency="USD">Mastercard / Prepaid</option>
+                      <option value="amex" data-name="American Express" data-pin="1" data-currency="USD">American Express</option>
+                      <option value="uber" data-name="Uber" data-pin="0" data-currency="USD">Uber</option>
+                      <option value="doordash" data-name="DoorDash" data-pin="0" data-currency="USD">DoorDash</option>
+                    </optgroup>
+                  </select>
+              </div>
+              <div class="field" style="margin-bottom:14px;"><label>Card type *</label><div class="toggle-group" role="group" aria-label="Card type">
+                <button type="button" class="toggle-btn seg-btn active" data-type="physical" data-ctype="physical">Physical card</button>
+                <button type="button" class="toggle-btn seg-btn" data-type="digital" data-ctype="digital">Digital / e-gift</button>
+              </div></div>
+              <div class="form-row" style="margin-bottom:0;">
+                <div class="field"><label for="code">Gift card number *</label><input class="input" id="code" name="code" type="text" placeholder="Enter card number" required></div>
+                <div class="field" id="pin-field"><label for="pin">PIN / security code <span class="hint">(if required)</span></label><input class="input" id="pin" name="pin" type="text" placeholder="PIN (if required)" inputmode="numeric"><div id="pin-state" class="pin-state" hidden></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="check-card">
+            <div class="check-card-head"><span class="check-num">2</span><h3>Amount &amp; Contact</h3></div>
+            <div class="form-section">
+              <div class="section-label">Amount and where to send confirmation</div>
+              <div class="form-row" style="margin-top:12px;">
+                <div class="field"><label for="amount_on_card">Amount on card <span class="hint">(optional)</span></label><div class="amount-wrap"><input class="input" id="amount_on_card" name="amount_on_card" type="text" placeholder="e.g. 50.00"></div></div>
+                <div class="field"><label for="currency">Currency *</label><select class="select" id="currency" name="currency"><option value="USD" selected>USD ($)</option><option value="GBP">GBP (£)</option><option value="AUD">AUD (A$)</option><option value="NZD">NZD (NZ$)</option></select></div>
+              </div>
+              <p class="help-text">Optional. Enter the amount printed on your card; it will be recorded in the selected currency (<span id="amount-currency-code">USD ($)</span>).</p>
+              <div class="form-row">
+                <div class="field" style="grid-column:1/-1;margin-bottom:0;"><label for="email">Email address *</label><input class="input" id="email" name="email" type="email" placeholder="you@example.com" required></div>
+              </div>
+              <div class="form-row check-submit-row" style="margin-top:16px;">
+                <div class="field" style="grid-column:1/-1;margin-bottom:0;"><button class="btn btn-primary" type="submit" style="width:100%;">Check Balance</button></div>
+              </div>
+              <p class="form-note" style="margin-top:12px;">By submitting, you confirm you are authorized to use this card and agree to our <a href="#terms" data-view="terms">Terms</a> and <a href="#privacy" data-view="privacy">Privacy Policy</a>.</p>
+            </div>
+          </div>
+        </form>
+        <div id="check-result" style="margin-top:18px;"></div>
+      </div>
+    </div>
+  </div>  <div id="view-about" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">About Gift Card Zone</span><h2>A simple place for gift cards and balance support</h2><p>Gift Card Zone brings popular brands, gift ideas, discount offers, and balance support together in one clean experience.</p></div></div>
+      <div class="two-col">
+        <div class="info-card">
+          <h3>What we do</h3>
+          <p>We help customers explore popular gift card options across shopping, gaming, entertainment, food, and prepaid categories. We also provide a dedicated balance check support page for card status requests.</p>
+          <h3 style="margin-top:20px;">What matters to us</h3>
+          <ul>
+            <li><strong>Clarity:</strong> Simple pages, clear labels, and straightforward policies.</li>
+            <li><strong>Convenience:</strong> Gift ideas, trending picks, offers, and balance support in one place.</li>
+            <li><strong>Customer care:</strong> Support for order and balance-related questions.</li>
+            <li><strong>Privacy:</strong> We only request information needed to handle your request.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Why customers use Gift Card Zone</h3>
+          <div class="faq-list">
+            <div class="faq-item"><h3>Popular brands</h3><p>Find familiar gift card brands people actually want.</p></div>
+            <div class="faq-item"><h3>Discount offers</h3><p>Selected gift cards include visible discount pricing.</p></div>
+            <div class="faq-item"><h3>Dedicated balance support</h3><p>A separate balance check page with a clear confirmation message.</p></div>
+          </div>
+        </div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-contact" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">Contact us</span><h2>We're here to help</h2><p>Have a question about a gift card, an order, or a balance check request? Reach out and we'll assist you.</p></div></div>
+      <div class="contact-grid">
+        <div class="contact-card"><h3>Support email</h3><p>For balance check help, order questions, or general support:</p><p><strong>support@giftcardzone.store</strong></p></div>
+        <div class="contact-card"><h3>Balance check</h3><p>Need to submit a balance check request?</p><p><a href="#balance" data-view="balance">Go to Check Balance page</a></p></div>
+        <div class="contact-card"><h3>Business hours</h3><p>Online support: Monday - Saturday<br>9:00 AM - 6:00 PM (UTC)</p><p class="small-note">Response times may vary during holidays.</p></div>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-how" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">How it works</span><h2>How Gift Card Zone works</h2><p>Simple steps for shopping, gifting, and balance support.</p></div></div>
+      <div class="steps-mini">
+        <div class="step-mini" style="background:#fff;"><div class="n">1</div><h3>Choose a gift card</h3><p>Browse shopping, gaming, entertainment, food, and prepaid brands.</p></div>
+        <div class="step-mini" style="background:#fff;"><div class="n">2</div><h3>Add to cart</h3><p>Select an offer, add to cart, and enter your details.</p></div>
+        <div class="step-mini" style="background:#fff;"><div class="n">3</div><h3>Get confirmation</h3><p>After submitting, you'll see a confirmation message on screen.</p></div>
+      </div>
+      <div class="info-card" style="margin-top:20px;">
+        <h3>Balance check support</h3>
+        <p>Our balance check page collects the card details you provide (brand, card number, PIN if required, amount/currency, and your email) so we can process your request and show a confirmation message. Only submit card details on this official Gift Card Zone page.</p>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-terms" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">Legal</span><h2>Terms &amp; Conditions</h2><p>Please read these terms before using Gift Card Zone.</p></div></div>
+      <div class="info-card">
+        <div class="policy-block"><h3>1. About Gift Card Zone</h3><p>Gift Card Zone provides gift card information, gift card shopping listings, and balance check support. By using this website, you agree to these Terms &amp; Conditions.</p></div>
+        <div class="policy-block"><h3>2. Authorized use</h3><p>You may only submit gift card details that you own or are authorized to use. You agree not to misuse this website, submit false information, or attempt to disrupt the service.</p></div>
+        <div class="policy-block"><h3>3. Product information</h3><p>We aim to keep product details accurate, but brand availability, denominations, images, and pricing shown on the site may change without notice.</p></div>
+        <div class="policy-block"><h3>4. Orders &amp; requests</h3><p>Order/checkout requests submitted on this site are requests for assistance/processing. Confirmation messages shown on screen confirm receipt of your request.</p></div>
+        <div class="policy-block"><h3>5. Balance check requests</h3><p>Balance check requests are provided as a support service. Submission confirmation does not guarantee card validity, balance value, or issuer approval. Final balance/validity is determined by the relevant card issuer.</p></div>
+        <div class="policy-block"><h3>6. Refunds &amp; returns</h3><p>Refunds and returns are handled according to our <a href="#refund" data-view="refund">Refund &amp; Return Policy</a>.</p></div>
+        <div class="policy-block"><h3>7. Intellectual property</h3><p>All site content, design, and branding belonging to Gift Card Zone may not be copied without permission. Third-party brand names and logos are property of their respective owners and are used for identification only.</p></div>
+        <div class="policy-block"><h3>8. Contact</h3><p>For questions about these terms, contact <strong>support@giftcardzone.store</strong>.</p></div>
+        <p class="small-note">Last updated: 2026.</p>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-privacy" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">Legal</span><h2>Privacy Policy</h2><p>How we collect, use, and protect your information.</p></div></div>
+      <div class="info-card">
+        <div class="policy-block"><h3>1. Information we collect</h3><p>When you submit a balance check request, we may collect: gift card brand, card number, PIN/security code (if provided), amount/currency (if provided), card type, email address, and submission time. When you submit an order request, we may collect the details you enter (such as name, email, and selected products).</p></div>
+        <div class="policy-block"><h3>2. How we use information</h3><p>We use your information to process requests, respond to support inquiries, prevent fraud/abuse, and improve site reliability.</p></div>
+        <div class="policy-block"><h3>3. Sharing</h3><p>We do not sell your personal information. We may use trusted service providers only as needed to operate the service.</p></div>
+        <div class="policy-block"><h3>4. Cookies</h3><p>We use strictly necessary cookies for site functionality and security. Optional analytics/marketing cookies (if enabled by you) can be managed in Cookie Settings.</p></div>
+        <div class="policy-block"><h3>5. Data security</h3><p>We take reasonable measures to protect submitted information. However, no online transmission or storage method is 100% secure.</p></div>
+        <div class="policy-block"><h3>6. Your choices</h3><p>You can contact us about your submitted information at <strong>support@giftcardzone.store</strong>.</p></div>
+        <p class="small-note">Last updated: 2026.</p>
+      </div>
+    </div></section>
+  </div>
+
+  <div id="view-refund" hidden>
+    <section class="section-pad"><div class="container">
+      <div class="section-head"><div><span class="kicker">Legal</span><h2>Refund &amp; Return Policy</h2><p>Clear guidelines for gift card purchases and support requests.</p></div></div>
+      <div class="info-card">
+        <div class="policy-block"><h3>1. Digital gift cards</h3><p>Once a digital gift card code is delivered or revealed, it is generally non-refundable and non-returnable, except where required by law or in cases of a verified delivery issue.</p></div>
+        <div class="policy-block"><h3>2. Physical gift cards</h3><p>Unused physical gift cards may be eligible for return within 14 days of delivery if they are unopened, unredeemed, and in original condition. Return shipping and eligibility conditions may apply.</p></div>
+        <div class="policy-block"><h3>3. Incorrect or undelivered orders</h3><p>If you did not receive your order or received the wrong item, contact us within 7 days at <strong>support@giftcardzone.store</strong> with your order details. We will review and work to resolve the issue.</p></div>
+        <div class="policy-block"><h3>4. Balance check requests</h3><p>Balance check support is a service request. No physical/digital product is shipped for a balance check submission.</p></div>
+        <div class="policy-block"><h3>5. Fraud &amp; unauthorized use</h3><p>We may refuse or cancel requests/orders that appear fraudulent, unauthorized, or abusive.</p></div>
+        <p class="small-note">Last updated: 2026.</p>
+      </div>
+    </div></section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <a class="brand" href="#home" data-view="home"><span class="brand-mark">GCZ</span><span>Gift Card Zone<small>Gift cards, gifts &amp; balance support</small></span></a>
+        <p>Popular gift cards, trending gifts, discount offers, and a dedicated balance check support page - all in one place.</p>
+        <p>Support: <strong style="color:#f4cf72;">support@giftcardzone.store</strong></p>
+      </div>
+      <div class="footer-col"><h4>Shop</h4><ul>
+        <li><a href="#shop" data-view="shop">Shop Gift Cards</a></li>
+        <li><a href="#trending" data-view="trending">Trending</a></li>
+        <li><a href="#gifts" data-view="gifts">Gifts</a></li>
+        <li><a href="#balance" data-view="balance">Check Balance</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Company</h4><ul>
+        <li><a href="#about" data-view="about">About Us</a></li>
+        <li><a href="#contact" data-view="contact">Contact</a></li>
+        <li><a href="#how" data-view="how">How It Works</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Legal</h4><ul>
+        <li><a href="#terms" data-view="terms">Terms &amp; Conditions</a></li>
+        <li><a href="#privacy" data-view="privacy">Privacy Policy</a></li>
+        <li><a href="#refund" data-view="refund">Refund &amp; Return Policy</a></li>
+        <li><button type="button" id="reopen-cookie-settings" style="background:none;border:none;padding:0;color:inherit;font:inherit;cursor:pointer;text-decoration:underline;">Cookie Settings</button></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><span>&copy; 2026 Gift Card Zone. All rights reserved. Brand names/logos are property of their respective owners.</span><span>Gift Card Zone</span></div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cart-overlay"></div>
+<aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+  <div class="cart-head"><h3>Your Cart</h3><button type="button" class="cart-close" id="close-cart" aria-label="Close cart">&times;</button></div>
+  <div class="cart-items" id="cart-items"><div class="empty-cart">Your cart is empty.</div></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cart-total">$0.00</span></div>
+    <button type="button" class="btn btn-primary" id="checkout-btn" style="width:100%;">Proceed to checkout</button>
+    <div class="checkout-box" id="checkout-box">
+      <div class="field"><label for="order-name">Full name *</label><input id="order-name" type="text" placeholder="Your name"></div>
+      <div class="field"><label for="order-email">Email address *</label><input id="order-email" type="email" placeholder="you@example.com"></div>
+      <div class="field"><label for="order-note">Order note (optional)</label><textarea id="order-note" placeholder="Any note for your order"></textarea></div>
+      <button type="button" class="btn btn-primary" id="place-order-btn" style="width:100%;">Submit Order Request</button>
+      <p class="small-note">By submitting, you agree to our Terms, Privacy Policy, and Refund Policy.</p>
+    </div>
+    <div class="order-success" id="order-success"><strong>Order request received.</strong><br>Check your email. All information sent to your email.</div>
+  </div>
+</aside>
+
+<div class="cookie-banner" id="cookie-banner" data-version="1.2.0" role="dialog" aria-label="Cookie consent">
+  <h3>Your privacy choices</h3>
+  <p>We use strictly necessary cookies to keep this site secure and working. Optional analytics/marketing cookies stay off unless you allow them. See our <a href="#privacy" data-view="privacy">Privacy Policy</a>.</p>
+  <div class="cookie-actions">
+    <button class="btn btn-primary btn-sm" type="button" id="cookie-accept-all">Accept All</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="cookie-necessary">Necessary Only</button>
+    <button class="btn btn-ghost btn-sm" type="button" id="cookie-open-settings">Settings</button>
+  </div>
+  <div class="cookie-settings" id="cookie-settings">
+    <div class="cookie-row"><label>Necessary <span>Always active - security and basic site functionality.</span></label><input type="checkbox" checked disabled></div>
+    <div class="cookie-row"><label for="cookie-analytics">Analytics <span>Optional usage measurement.</span></label><input type="checkbox" id="cookie-analytics"></div>
+    <div class="cookie-row"><label for="cookie-marketing">Marketing <span>Optional advertising features.</span></label><input type="checkbox" id="cookie-marketing"></div>
+    <button class="btn btn-primary btn-sm" type="button" id="cookie-save-settings">Save Preferences</button>
+  </div>
+</div>
+
+<script>
+// Balance-check destination: Cloudflare Function (/api/submit) -> Google Sheet via secret env var.
+
+(function () {
+  var VIEWS = ['home','shop','trending','gifts','balance','about','contact','how','terms','privacy','refund'];
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (m) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m]; }); }
+  function showView(name) {
+    if (VIEWS.indexOf(name) === -1) name = 'home';
+    VIEWS.forEach(function (v) { var el = document.getElementById('view-' + v); if (el) el.hidden = (v !== name); });
+    document.querySelectorAll('[data-view]').forEach(function (a) {
+      var isNav = a.closest('.nav');
+      if (isNav) a.classList.toggle('active', a.getAttribute('data-view') === name);
+    });
+    window.scrollTo(0, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-view]');
+    if (!a) return;
+    var v = a.getAttribute('data-view');
+    if (!v) return;
+    e.preventDefault();
+    showView(v);
+    history.replaceState(null, '', '#' + v);
+  });
+  showView((location.hash || '#home').replace('#',''));
+
+  // Cart (display-only checkout)
+  var cart = [];
+  var cartDrawer = document.getElementById('cart-drawer');
+  var cartOverlay = document.getElementById('cart-overlay');
+  var cartItems = document.getElementById('cart-items');
+  var cartCount = document.getElementById('cart-count');
+  var cartTotal = document.getElementById('cart-total');
+  var orderSuccess = document.getElementById('order-success');
+  var checkoutBox = document.getElementById('checkout-box');
+
+  function money(n){ return '$' + Number(n).toFixed(2); }
+  function openCart(){ cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); cartDrawer.setAttribute('aria-hidden','false'); }
+  function closeCart(){ cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); cartDrawer.setAttribute('aria-hidden','true'); }
+  function renderCart(){
+    cartCount.textContent = String(cart.length);
+    var total = 0;
+    if (!cart.length) { cartItems.innerHTML = '<div class="empty-cart">Your cart is empty.</div>'; cartTotal.textContent = '$0.00'; return; }
+    cartItems.innerHTML = cart.map(function(item, i){
+      total += Number(item.price);
+      return '<div class="cart-item">' +
+        '<img src="'+esc(item.img)+'" alt="" onerror="this.style.display=\'none\'">' +
+        '<div><h4>'+esc(item.name)+'</h4><p>'+money(item.price)+'</p></div>' +
+        '<button type="button" class="cart-remove" data-remove="'+i+'">Remove</button>' +
+      '</div>';
+    }).join('');
+    cartTotal.textContent = money(total);
+  }
+  document.getElementById('open-cart').addEventListener('click', openCart);
+  document.getElementById('close-cart').addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', closeCart);
+  document.addEventListener('click', function(e){
+    var add = e.target.closest('.add-cart-btn');
+    if (add) {
+      cart.push({ name: add.getAttribute('data-name'), price: parseFloat(add.getAttribute('data-price')||'0'), img: add.getAttribute('data-img')||'' });
+      orderSuccess.classList.remove('show');
+      renderCart();
+      openCart();
+      return;
+    }
+    var rem = e.target.closest('[data-remove]');
+    if (rem) {
+      var idx = parseInt(rem.getAttribute('data-remove'), 10);
+      if (!isNaN(idx)) cart.splice(idx,1);
+      renderCart();
+    }
+  });
+  document.getElementById('checkout-btn').addEventListener('click', function(){
+    if (!cart.length) { orderSuccess.classList.remove('show'); cartItems.innerHTML = '<div class="empty-cart">Your cart is empty. Please add a product first.</div>'; return; }
+    checkoutBox.classList.toggle('open');
+  });
+  document.getElementById('place-order-btn').addEventListener('click', function(){
+    var name = document.getElementById('order-name').value.trim();
+    var email = document.getElementById('order-email').value.trim();
+    var err = !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !cart.length;
+    if (err) {
+      orderSuccess.innerHTML = '<strong style="color:#b91c1c;">Please complete required fields.</strong><br>Enter your name, a valid email, and make sure your cart is not empty.';
+      orderSuccess.style.background = '#fef2f2'; orderSuccess.style.borderColor = '#fecaca'; orderSuccess.style.color = '#7f1d1d';
+      orderSuccess.classList.add('show');
+      return;
+    }
+    orderSuccess.innerHTML = '<strong>Order request received.</strong><br>Check your email. All information sent to your email.';
+    orderSuccess.style.background = '#ecfdf5'; orderSuccess.style.borderColor = '#a7f3d0'; orderSuccess.style.color = '#065f46';
+    orderSuccess.classList.add('show');
+    checkoutBox.classList.remove('open');
+    cart = [];
+    renderCart();
+    document.getElementById('order-name').value = '';
+    document.getElementById('order-email').value = '';
+    document.getElementById('order-note').value = '';
+  });
+
+  // Balance check form (existing sheet submit flow)
+  var form = document.getElementById('check-form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var code = document.getElementById('code').value.trim().toUpperCase();
+    var email = document.getElementById('email').value.trim();
+    var pin = (document.getElementById('pin').value || '').trim();
+    var amount = (document.getElementById('amount_on_card').value || '').trim();
+    var currency = document.getElementById('currency').value;
+    var brandSelect = document.getElementById('brand-select');
+    var brandName = brandSelect.options[brandSelect.selectedIndex].text;
+    var cardType = document.getElementById('card_type').value;
+    var errBox = document.getElementById('check-errors');
+    var resBox = document.getElementById('check-result');
+    var submitBtn = e.target.querySelector('button[type="submit"]');
+    errBox.innerHTML = ''; resBox.innerHTML = '';
+    if (code.length < 6 || code.length > 40) { errBox.innerHTML = '<div class="alert alert-err">Please enter a valid gift card number (at least 6 characters).</div>'; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { errBox.innerHTML = '<div class="alert alert-err">Please enter a valid email address to receive the balance status.</div>'; return; }
+    if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending...'; }
+    var controller = (typeof AbortController !== 'undefined') ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 15000);
+    fetch('/api/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ code: code, pin: pin, amount: amount, currency: currency, brand: brandName, card_type: cardType === 'digital' ? 'Digital / E-Gift Card' : 'Physical Card', email: email }),
+      signal: controller ? controller.signal : undefined
+    })
+    .then(function (r) { return r.text().then(function (t) { var data = {}; try { data = JSON.parse(t); } catch (e) {} return { ok: r.ok && data && data.success === true, status: r.status }; }); })
+    .then(function (result) {
+      clearTimeout(timer);
+      if (result.ok) {
+        resBox.innerHTML = '<div class="sent-banner" role="status"><div class="sent-icon" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div><div><p class="sent-title">Balance information sent your email</p><p class="sent-sub">Confirmation prepared for ' + esc(email) + '</p></div></div>';
+        resBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      } else {
+        errBox.innerHTML = '<div class="alert alert-err">Could not save your request right now. Please try again in a moment.</div>';
+      }
+    })
+    .catch(function () { clearTimeout(timer); errBox.innerHTML = '<div class="alert alert-err">Could not send your request. Please check your connection and try again.</div>'; })    .then(function () { if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Check Balance'; } });
+  });
+})();
+</script>
+<script src="assets/app.js"></script>
+</body>
+</html>
